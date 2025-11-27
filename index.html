@@ -1,0 +1,306 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abdlrhman Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #e0f2fe; 
+      color: #0c4a6e; 
+      min-height: 100vh;
+    }
+    .fade-in {
+      animation: fadeIn 1s ease-in-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    @keyframes fadeIn { to { opacity: 1; transform: translateY(0);} }
+    .card {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover { transform: scale(1.05); box-shadow: 0 12px 40px rgba(0,0,0,0.2);}    
+    .skill-bar {
+      height: 12px; background: #bae6fd; border-radius: 6px; overflow: hidden;
+    }
+    .skill-fill {
+      height: 100%; background: linear-gradient(90deg, #0ea5e9, #0284c7);
+      transition: width 1.6s ease; width: 0;
+    }
+    .social-link {
+      display: inline-block; margin: 0.5rem; padding: 0.75rem 1.5rem;
+      background: linear-gradient(45deg, #0ea5e9, #0284c7); color: white;
+      border-radius: 50px; text-decoration: none; transition: .3s;
+    }
+    .social-link:hover { background: linear-gradient(45deg, #0284c7,#0ea5e9); transform: translateY(-2px);}    
+    .timeline { position: relative; padding-left: 2rem; border-left: 4px solid #0ea5e9; margin-top: 2rem; }
+    .timeline-item { margin-bottom: 2rem; padding-left: 1.5rem; position: relative; }
+    .timeline-item::before {
+      content: ''; position: absolute; left: -10px; top: 0.5rem;
+      width: 1rem; height: 1rem; background: #0ea5e9; border-radius: 50%;
+      border: 3px solid #e0f2fe;
+    }
+    .hero-bg { background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%);}    
+    .form-input { background:#f0f9ff; border:1px solid #7dd3fc; color:#0c4a6e; border-radius:8px; padding:0.5rem; }
+    .form-input:focus { outline:none; border-color:#0ea5e9; }
+    #back-to-top {
+      position: fixed; bottom: 2rem; right: 2rem; background: #0ea5e9;
+      color:white; border:none; border-radius:50%; width:3rem; height:3rem;
+      font-size:1.5rem; display:none; align-items:center;
+      justify-content:center; cursor:pointer; z-index:50;
+      box-shadow:0 4px 12px rgba(0,0,0,0.3); transition:.3s;
+    }
+    #back-to-top:hover { background:#0284c7; transform:translateY(-2px);}  
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white/80 backdrop-blur-md p-6 shadow-lg sticky top-0 z-50">
+    <nav class="flex justify-between items-center max-w-7xl mx-auto">
+      <h1 class="text-2xl font-bold text-blue-900">Abdlrhman</h1>
+      <ul class="hidden md:flex space-x-6">
+        <li><a href="#about" class="text-blue-700 hover:text-blue-500">About</a></li>
+        <li><a href="#education" class="text-blue-700 hover:text-blue-500">Education</a></li>
+        <li><a href="#languages" class="text-blue-700 hover:text-blue-500">Languages</a></li>
+        <li><a href="#journey" class="text-blue-700 hover:text-blue-500">Journey</a></li>
+        <li><a href="#skills" class="text-blue-700 hover:text-blue-500">Skills</a></li>
+        <li><a href="#courses" class="text-blue-700 hover:text-blue-500">Courses</a></li>
+        <li><a href="#contact" class="text-blue-700 hover:text-blue-500">Contact</a></li>
+      </ul>
+      <button id="menu-toggle" class="md:hidden text-xl text-blue-700">☰</button>
+    </nav>
+
+    <div id="mobile-menu" class="md:hidden hidden mt-4 bg-white/80 backdrop-blur-md p-4 rounded-md shadow space-y-2">
+      <a href="#about" class="block py-2 text-blue-700 hover:text-blue-500">About</a>
+      <a href="#education" class="block py-2 text-blue-700 hover:text-blue-500">Education</a>
+      <a href="#languages" class="block py-2 text-blue-700 hover:text-blue-500">Languages</a>
+      <a href="#journey" class="block py-2 text-blue-700 hover:text-blue-500">Journey</a>
+      <a href="#skills" class="block py-2 text-blue-700 hover:text-blue-500">Skills</a>
+      <a href="#courses" class="block py-2 text-blue-700 hover:text-blue-500">Courses</a>
+      <a href="#contact" class="block py-2 text-blue-700 hover:text-blue-500">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg text-center py-24">
+    <div class="max-w-4xl mx-auto fade-in">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4 text-blue-900">Abdlrhman</h1>
+      <p class="text-lg md:text-xl mb-8 text-blue-700">Computer Engineering Student | Cybersecurity</p>
+      <img src="img/abdo.jpg" class="mx-auto rounded-full shadow-lg w-48 h-48 object-cover" />
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16 bg-blue-50">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-blue-900">About Me</h2>
+      <p class="text-lg mb-4 text-blue-700">
+        A third-year Computer Engineering student interested in cybersecurity,
+        especially Blue Team (SOC Analyst).
+      </p>
+      <p class="text-lg text-blue-700">Passionate about technology and problem-solving.</p>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-900">Education</h2>
+      <div class="fade-in card p-6 max-w-4xl mx-auto">
+        <h4 class="text-xl font-semibold mb-2 text-blue-900">Bachelor's in Computer Engineering</h4>
+        <p class="text-blue-600">May University in Cairo (2023–2027)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages" class="py-16 bg-blue-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-900">Languages</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+
+        <div class="card p-6 fade-in">
+          <h4 class="text-xl font-semibold mb-2 text-blue-900">Arabic</h4>
+          <p class="text-blue-700">Native proficiency</p>
+          <div class="skill-bar mt-2"><div class="skill-fill" data-width="100"></div></div>
+          <span class="text-sm text-blue-600">100%</span>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h4 class="text-xl font-semibold mb-2 text-blue-900">English</h4>
+          <p class="text-blue-700">Advanced proficiency</p>
+          <div class="skill-bar mt-2"><div class="skill-fill" data-width="90"></div></div>
+          <span class="text-sm text-blue-600">90%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-900">My Journey</h2>
+
+      <div class="timeline">
+
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Started from Scratch</h3>
+          <p class="text-blue-700">Learned core cybersecurity fundamentals from zero.</p>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Built First Projects</h3>
+          <p class="text-blue-700">Applied basic network security and vulnerability testing.</p>
+        </div>
+
+        <div class="timeline-item fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Continuous Learning</h3>
+          <p class="text-blue-700">Improving with advanced tools and ethical hacking techniques.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="py-16 bg-blue-50">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-900">Core Skills</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Cybersecurity: SOC</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="95"></div></div>
+          <span class="text-sm text-blue-600">95%</span>
+        </div>
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Programming: C++, Python, Bash (basic)</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          <span class="text-sm text-blue-600">90%</span>
+        </div>
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Tools: TryHackMe, Wireshark, VirtualBox/VMware, Linux (basic)</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          <span class="text-sm text-blue-600">80%</span>
+        </div>
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Concepts: Networking, Operating Systems</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          <span class="text-sm text-blue-600">85%</span>
+        </div>
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Problem-solving mindset</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+          <span class="text-sm text-blue-600">85%</span>
+        </div>
+
+        <div class="card p-6 text-center fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Able to work under pressure</h3>
+          <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+          <span class="text-sm text-blue-600">80%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- COURSES -->
+  <section id="courses" class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-blue-900">Courses</h2>
+
+      <div class="grid md:grid-cols-2 gap-8">
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">EJPTv1 Prep p (Essential Cybersecurity Incident Response Preparation)</h3>
+          <p class="text-blue-700">NetRiders Academy</p>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Problem Solving in C++</h3>
+          <p class="text-blue-700">C++ Programming</p>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Python Programming</h3>
+          <p class="text-blue-700">Python Fundamentals</p>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Introduction to Cybersecurity</h3>
+          <p class="text-blue-700">TryHackMe</p>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">Pre-Security</h3>
+          <p class="text-blue-700">TryHackMe</p>
+        </div>
+
+        <div class="card p-6 fade-in">
+          <h3 class="text-xl font-semibold text-blue-900">NTI Cybersecurity Training</h3>
+          <p class="text-blue-700">Fortinet Cybersecurity</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16 bg-white">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold mb-8 text-gray-800">Connect With Me</h2>
+      <div class="flex justify-center flex-wrap gap-4">
+        <a href="linkedin.com/in/abdelrahman-tolba-/" class="social-link">LinkedIn</a>
+        <a href="mailto:tolbaabdelrahman094@gmail.com" class="social-link">Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-100 py-6 text-center">
+    <p class="text-gray-600">© 2023 Abdlrhman Portfolio</p>
+  </footer>
+
+  <!-- BACK TO TOP BUTTON -->
+  <button id="back-to-top">↑</button>
+
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    const backToTop = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      backToTop.style.display = window.scrollY > 300 ? "flex" : "none";
+    });
+    backToTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+    const fills = document.querySelectorAll('.skill-fill');
+    const fillObserver = new IntersectionObserver((entries,obs)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          let el = entry.target;
+          el.style.width = el.getAttribute('data-width') + '%';
+          obs.unobserve(el);
+        }
+      })
+    },{threshold:0.25});
+
+    fills.forEach(f=> fillObserver.observe(f));
+  </script>
+
+</body>
+</html>
